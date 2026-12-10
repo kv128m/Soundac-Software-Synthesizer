@@ -25,7 +25,7 @@ Open source software synthesizer and MIDI keyboard player written in C++.
 ## Building
 
 ```
-git clone https://github.com/kv128m/Soundac-Software-Synthesizer
+git clone --recursive https://github.com/kv128m/Soundac-Software-Synthesizer
 cd Soundac-Software-Synthesizer
 mkdir build && cd build
 cmake ..
@@ -38,5 +38,5 @@ make soundac-synthesizer
 ## License
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
----
+
 
