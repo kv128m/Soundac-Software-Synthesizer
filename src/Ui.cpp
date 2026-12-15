@@ -55,7 +55,7 @@ void RenderSignalDisplay(RenderTexture2D texture, Synth* synth) {
             ClearBackground(BLACK);
 
             synth->drawSignal();
-            synth->drawFrequency(0.0f);
+            DrawRMS(synth->rms_dB);
 
         rlImGuiImageRenderTexture(&texture);
         EndTextureMode();
@@ -654,4 +654,8 @@ void RenderSecondarySettings(RenderTexture2D wavTexture, Synth* synth) {
 
     ImGui::End();
 
+}
+
+void DrawRMS(float rms) {
+    DrawText(TextFormat("RMS: %.2f dB", rms), 100, 100, 24, YELLOW);
 }

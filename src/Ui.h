@@ -51,4 +51,6 @@ void MasterVolumeKnob(Synth* synth);
 
 void RenderSecondarySettings(RenderTexture2D wavTexture, Synth* synth);
 
+void DrawRMS(float rms);
+
 #endif

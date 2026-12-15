@@ -34,6 +34,8 @@ public:
     Reverb* reverb;
     Distortion* distortion;
 
+    float rms_dB = 0.0f;
+
     Synth();
     ~Synth();
    
@@ -44,8 +46,6 @@ public:
 
     void processSignal();
     void drawSignal();
-
-    static void drawFrequency(float freq);
 
     void loadPresets();
     void selectPreset(std::string name);
@@ -61,7 +61,7 @@ public:
     void setMasterVolume(float volume);
 
 private:
-    
+   void calculateRMS(); 
 };
 
 

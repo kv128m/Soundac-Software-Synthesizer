@@ -5,6 +5,7 @@
 #include "nlohmann/json.hpp"
 #include "raylib.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <vector>
@@ -71,6 +72,8 @@ void Synth::processSignal() {
         signal[s] = output * masterVolume;
 
     }
+
+    calculateRMS();
 }
 
 void Synth::drawSignal() {
@@ -100,10 +103,6 @@ void Synth::drawSignal() {
             (SIGNAL_DISPLAY_HEIGHT / 2), 
             WHITE);
     DrawLineStrip(signalPoints, STREAM_BUFFER_SIZE - zeroCrossingIndex, YELLOW);
-}
-
-void Synth::drawFrequency(float freq) {
-    DrawText(TextFormat("Freq: %.6f", freq), 200, 200, 24, YELLOW);
 }
 
 void Synth::loadPresets() {
@@ -465,4 +464,18 @@ void Synth::setPitchModulation(int pitch1, int pitch2) {
 
 void Synth::setMasterVolume(float volume) {
     masterVolume = std::clamp(volume, 0.0f, 1.0f);
+}
+
+void Synth::calculateRMS() {
+    
+    float rms = 0.0f;
+
+    for (int i = 0; i < STREAM_BUFFER_SIZE; i++) {
+        rms += signal[i] * signal[i];
+    }
+
+    rms /= STREAM_BUFFER_SIZE;
+    rms = std::sqrt(rms);
+
+    rms_dB = 20.0f * std::log(rms);
 }
