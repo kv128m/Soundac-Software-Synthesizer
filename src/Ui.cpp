@@ -8,6 +8,7 @@
 #include "imgui.h"
 #include "raylib.h"
 #include "rlImGui.h"
+#include <cmath>
 #include <cstdio>
 #include <vector>
 
@@ -55,8 +56,8 @@ void RenderSignalDisplay(RenderTexture2D texture, Synth* synth) {
             ClearBackground(BLACK);
 
             synth->drawSignal();
-            DrawRMS(synth->rms_dB);
-            DrawAudioFrameTime(synth->audioFrameTime);
+            DrawRMS(synth->avgRms.getValue());
+            DrawAudioFrameTime(synth->audioFrameTime.getValue());
 
         rlImGuiImageRenderTexture(&texture);
         EndTextureMode();
@@ -650,27 +651,17 @@ void RenderSecondarySettings(RenderTexture2D wavTexture, Synth* synth) {
     
     ImGuiFileDialog::Instance()->Close();
   }
-
-
-
     ImGui::End();
-
 }
 
 void DrawRMS(float rms) {
-    DrawText(TextFormat("RMS: %.2f dB", rms), 100, 100, 24, YELLOW);
+    float rms_dB = 20.0f * std::log(rms);
+    if (rms_dB < MIN_DECIBELS) {
+        rms_dB = -INFINITY;
+    }
+    DrawText(TextFormat("RMS: %.2f dB", rms_dB), 100, 100, 24, YELLOW);
 }
 
 void DrawAudioFrameTime(float time) {
-    
-    // static float avgTime[6];
-    // static float timeMs = 0.0f;
-    //
-    // for (int i = 0; i < 6; i++) {
-    //     timeMs += avgTime[i];
-    // }
-    //
-    // timeMs /= 6;
-
     DrawText(TextFormat("Audio frame time: %.2f ms", time * 1000.0f), 300, 100, 24, YELLOW);
 }

@@ -477,5 +477,5 @@ void Synth::calculateRMS() {
     rms /= STREAM_BUFFER_SIZE;
     rms = std::sqrt(rms);
 
-    rms_dB = 20.0f * std::log(rms);
+    avgRms.setValue(rms);
 }

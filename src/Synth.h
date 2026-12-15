@@ -8,6 +8,7 @@
 #include "Oscillator.h"
 #include "Reverb.h"
 #include "WavetableOscillator.h"
+#include "src/AverageFloat.h"
 #include <vector>
 
 #define SIGNAL_DISPLAY_WIDTH 1024
@@ -34,8 +35,8 @@ public:
     Reverb* reverb;
     Distortion* distortion;
 
-    float rms_dB = 0.0f;
-    float audioFrameTime = 0.0f;
+    AverageFloat avgRms;
+    AverageFloat audioFrameTime;
 
     Synth();
     ~Synth();
@@ -60,7 +61,7 @@ public:
     void setModulation(int modulation);
     void setPitchModulation(int pitch1, int pitch2);
     void setMasterVolume(float volume);
-
+    
 private:
    void calculateRMS(); 
 };

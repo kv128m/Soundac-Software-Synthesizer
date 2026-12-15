@@ -27,7 +27,7 @@ void SynthRuntime::Application::run() {
             float audioFrameStartTime = GetTime();
             synth.processSignal();
             UpdateAudioStream(stream, synth.signal, STREAM_BUFFER_SIZE);
-            synth.audioFrameTime = GetTime() - audioFrameStartTime;
+            synth.audioFrameTime.setValue(GetTime() - audioFrameStartTime);
         }
 
         BeginDrawing();
