@@ -56,6 +56,7 @@ void RenderSignalDisplay(RenderTexture2D texture, Synth* synth) {
 
             synth->drawSignal();
             DrawRMS(synth->rms_dB);
+            DrawAudioFrameTime(synth->audioFrameTime);
 
         rlImGuiImageRenderTexture(&texture);
         EndTextureMode();
@@ -658,4 +659,18 @@ void RenderSecondarySettings(RenderTexture2D wavTexture, Synth* synth) {
 
 void DrawRMS(float rms) {
     DrawText(TextFormat("RMS: %.2f dB", rms), 100, 100, 24, YELLOW);
+}
+
+void DrawAudioFrameTime(float time) {
+    
+    // static float avgTime[6];
+    // static float timeMs = 0.0f;
+    //
+    // for (int i = 0; i < 6; i++) {
+    //     timeMs += avgTime[i];
+    // }
+    //
+    // timeMs /= 6;
+
+    DrawText(TextFormat("Audio frame time: %.2f ms", time * 1000.0f), 300, 100, 24, YELLOW);
 }

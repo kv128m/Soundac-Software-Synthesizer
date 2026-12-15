@@ -35,6 +35,7 @@ public:
     Distortion* distortion;
 
     float rms_dB = 0.0f;
+    float audioFrameTime = 0.0f;
 
     Synth();
     ~Synth();

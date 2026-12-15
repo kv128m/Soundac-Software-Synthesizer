@@ -53,4 +53,6 @@ void RenderSecondarySettings(RenderTexture2D wavTexture, Synth* synth);
 
 void DrawRMS(float rms);
 
+void DrawAudioFrameTime(float time);
+
 #endif

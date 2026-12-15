@@ -24,8 +24,10 @@ void SynthRuntime::Application::run() {
 
         if (IsAudioStreamProcessed(stream)) {
 
+            float audioFrameStartTime = GetTime();
             synth.processSignal();
             UpdateAudioStream(stream, synth.signal, STREAM_BUFFER_SIZE);
+            synth.audioFrameTime = GetTime() - audioFrameStartTime;
         }
 
         BeginDrawing();
