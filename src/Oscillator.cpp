@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 
 Oscillator::Oscillator() {
@@ -99,6 +100,8 @@ void Oscillator::noteOff(Note note) {
     for (Voice& voice : voices) {
         if (voice.note == note && voice.isActive) {
             voice.release();
+            voice.note = 0;
+            voice.note.frequency = 0.0f;
             break;
         }
     }
@@ -109,7 +112,6 @@ void Oscillator::cleanupVoices() {
         if (voice.isDead() && voice.isActive) {
             voice.isActive = false;
             voice.phase = 0.0f;
-            voice.restart();
             break;
         }
     }

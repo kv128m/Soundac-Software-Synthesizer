@@ -28,27 +28,22 @@ float Envelope::advance() {
     timeSinceStart += SAMPLE_DURATION;
 
     if (hasBeenReleased) {
-        //printf("Released\n");
         if (timeSinceStart < releaseTime) {
-            //printf("Entered release state\n");
             return lastValueBeforeRelease * (1.0f - timeSinceStart / releaseTime);
         } else {
-            //printf("Release 0.0f\n");
             return 0.0f;
         }
     }
 
     if (timeSinceStart < attackTime) {
-        //printf("Attack time\n");
         return timeSinceStart / attackTime;
     }
 
     if (timeSinceStart < attackTime + decayTime) {
-        //printf("Entered decay state\n");
         float timeSinceDecayStarted = timeSinceStart - attackTime;
         return 1.0f - (1.0f - sustainAmplitude) * timeSinceDecayStarted / decayTime;
     }
-    //printf("Returning sustain\n");
+
     return sustainAmplitude;
 }
 
@@ -68,12 +63,9 @@ void Envelope::release() {
 bool Envelope::isComplete() {
     if (hasBeenReleased) {
         isCompleted = timeSinceStart >= releaseTime;
-
-        return isCompleted; //timeSinceStart >= releaseTime;
+        return isCompleted;
     }
-    // if (!hasBeenReleased && timeSinceStart == 0.0f) {
-    //     return true;
-    // }
+    
     return isCompleted;
 }
 
