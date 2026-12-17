@@ -43,7 +43,7 @@ void RenderSignalDisplay(RenderTexture2D texture, Synth* synth) {
     ImGui::SetNextWindowSize(ImVec2(SIGNAL_DISPLAY_WIDTH, SIGNAL_DISPLAY_HEIGHT));
 
     ImGui::Begin(
-            "Oscillator",
+            "Oscilloscope",
             NULL, 
             ImGuiWindowFlags_NoResize
             | ImGuiWindowFlags_NoCollapse
