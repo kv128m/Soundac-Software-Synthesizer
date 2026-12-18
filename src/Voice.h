@@ -26,7 +26,6 @@ public:
     OscillatorLFO lfo;
 
     Voice(Note note);
-
     Voice(Note note, WaveType type);
 
     float updatePhase();

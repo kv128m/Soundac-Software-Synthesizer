@@ -47,7 +47,7 @@ public:
 
     std::map<int, ChannelActionType> channelMappings;
 
-    void initChannelMapping() {
+    void setDefaultChannelMapping() {
         channelMappings.insert({ 0, ChannelActionType::DELAY_TIME});
         channelMappings.insert({ 1, ChannelActionType::FILTER_CUTTOF});
         channelMappings.insert({ 2, ChannelActionType::FILTER_PEAKING});
@@ -75,6 +75,6 @@ private:
     bool hadDevice = false;
     int connectedPortIndex = -1;
 
-   };
+};
 
 #endif

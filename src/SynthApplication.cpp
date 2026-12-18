@@ -91,23 +91,6 @@ void SynthRuntime::Application::ApplyTheme() {
 
     colors[ImGuiCol_FrameBg] = ImVec4(0.1f, 0.1f, 0.1f, 1.0f);
 
-    //colors[ImGuiCol_FrameBgHovered] = ImVec4(0.165, 0.631, 0.227, 1.0);
-    //colors[ImGuiCol_FrameBgActive] = ImVec4(0.165, 0.631, 0.227, 1.0);
-    //
-    //colors[ImGuiCol_TitleBg] = ImVec4(0.1f, 0.1f, 0.1f, 1.0f);
-    // colors[ImGuiCol_TitleBgActive] = ImVec4(0.4f, 0.5f, 0.6f, 1.0f);
-    // colors[ImGuiCol_TitleBgCollapsed] = ImVec4(0.4f, 0.5f, 0.6f, 1.0f);
-    //
-    // colors[ImGuiCol_SliderGrab] = ImVec4(0.4f, 0.5f, 0.6f, 1.0f);
-    // colors[ImGuiCol_SliderGrabActive] = ImVec4(0.4f, 0.5f, 0.6f, 1.0f);
-    //
-    // colors[ImGuiCol_Button] = ImVec4(0.086, 0.49, 0.141, 1.0);
-    // colors[ImGuiCol_ButtonHovered] = ImVec4(0.165, 0.631, 0.227, 1.0);
-    //
-    // colors[ImGuiCol_ButtonActive] = ImVec4(0.086, 0.49, 0.141, 1.0);
-
-        //ImVec4(0.4f, 0.5f, 0.6f, 1.0f);
-
     style.WindowRounding = 4.0f;
     style.FrameRounding = 4.0f;
     style.ChildRounding = 6.0f;

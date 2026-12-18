@@ -12,8 +12,7 @@
 #include "Delay.h"
 
 Synth::Synth() {
-    //midi.openPort();
-    midi.initChannelMapping();
+    midi.setDefaultChannelMapping();
 }
 
 Synth::~Synth() {
@@ -65,8 +64,6 @@ void Synth::processSignal() {
             outputSignal += osc.updateOsc() * osc.amplitude;
         }
 
-        //outputSignal += tableOsc.updateOsc();
-
         float output = processEffects(outputSignal);
 
         signal[s] = std::clamp( output * masterVolume, -4.0f, 4.0f);
@@ -77,8 +74,6 @@ void Synth::processSignal() {
 }
 
 void Synth::drawSignal() {
-
-    printf("dB: %.6f\n", 20.0f * std::log(4.0f));
 
     int zeroCrossingIndex = 0;
 
