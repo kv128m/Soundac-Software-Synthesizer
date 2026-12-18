@@ -62,10 +62,10 @@ bool MidiInput::openPort() {
             isPortOpen = true;
             hadDevice = true;
             connectedPortIndex = i;
+            printf("[MIDI] Port opened -> %s\n", portName.c_str());
             break;
         }
 
-        printf("[MIDI] Port opened -> %s\n", portName.c_str());
         return true;
     } catch (RtMidiError& e) {
         printf("[MIDI] Failed to open port: %s\n", e.getMessage().c_str());
