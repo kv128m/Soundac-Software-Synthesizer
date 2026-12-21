@@ -1,5 +1,5 @@
 #include "Oscillator.h"
-#include "OscillatorLFO.h"
+#include "LFO.h"
 #include "Voice.h"
 #include "raylib.h"
 #include <algorithm>
@@ -132,7 +132,7 @@ void Oscillator::setPitchModulation(float pitch) {
 }
 
 void Oscillator::addLFO() {
-    OscillatorLFO lfo(WaveType::SINE, 0.0f, 0.0f);
+    LFO lfo(WaveType::SINE, 0.0f, 0.0f);
     this->lfo = lfo;
     this->lfo.isActive = true;
     for (Voice& voice : voices) {
@@ -141,7 +141,7 @@ void Oscillator::addLFO() {
     isLFOAdded = true;
 }
 
-void Oscillator::addLFO(OscillatorLFO& lfo) {
+void Oscillator::addLFO(LFO& lfo) {
     this->lfo = lfo;
     this->lfo.isActive = true;
     for (Voice& voice : voices) {
@@ -151,7 +151,7 @@ void Oscillator::addLFO(OscillatorLFO& lfo) {
 }
 
 void Oscillator::removeLFO() {
-    this->lfo = OscillatorLFO();
+    this->lfo = LFO();
     for (Voice& voice : voices) {
         voice.lfo = this->lfo;
     }
@@ -159,7 +159,7 @@ void Oscillator::removeLFO() {
 }
 
 void Oscillator::setLFOFrequency(float freq) {
-    lfo.frequency = freq;
+    lfo.setFrequency(freq);
     for (Voice& voice : voices) {
         voice.lfo.setFrequency(freq);
     }

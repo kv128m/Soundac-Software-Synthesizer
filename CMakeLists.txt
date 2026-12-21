@@ -74,7 +74,7 @@ set(SOURCES src/main.cpp
             src/Voice.cpp
             src/Synth.cpp
             src/Envelope.cpp
-            src/OscillatorLFO.cpp
+            src/LFO.cpp
             src/SynthApplication.cpp
             src/effects/Delay.cpp
             src/effects/Filter.cpp

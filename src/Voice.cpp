@@ -3,6 +3,7 @@
 #include "Oscillator.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 Voice::Voice(Note note): note(note) {
     this->note = note;

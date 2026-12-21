@@ -3,20 +3,18 @@
 
 enum class WaveType;
 
-class OscillatorLFO {
+class LFO {
 public:
     float phase = 0.0f;
     float amplitude = 0.0f;
     float frequency = 0.0f;
     bool isActive = false;
 
-    float inputFrequency = 0.0f;
-
     WaveType type;
 
-    OscillatorLFO();
-    OscillatorLFO(float amplitude, float frequency);
-    OscillatorLFO(WaveType type, float amplitude, float frequency);
+    LFO();
+    LFO(float amplitude, float frequency);
+    LFO(WaveType type, float amplitude, float frequency);
 
     void setFrequency(float frequency);
 

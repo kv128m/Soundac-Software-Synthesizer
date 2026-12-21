@@ -163,7 +163,8 @@ void RenderOscillatorTweaker(std::vector<Oscillator>& oscillators, Synth* synth)
                         TextFormat("Frequency##LFO%d", i),
                         &osc.lfo.frequency,
                         0.0f,
-                        2000.0f
+                        60.0f,
+                        "%.f Hz"
                         )
             ) {
                 osc.setLFOFrequency(osc.lfo.frequency);
@@ -172,7 +173,8 @@ void RenderOscillatorTweaker(std::vector<Oscillator>& oscillators, Synth* synth)
                     TextFormat("Amplitude##LFO%d", i),
                     &osc.lfo.amplitude, 
                     0.0f, 
-                    50.0f
+                    50.0f,
+                    "%.2f"
                     )
             ) {
                 osc.setLFOAmplitude(osc.lfo.amplitude);

@@ -41,7 +41,7 @@ public:
 
     Envelope envelope;
 
-    OscillatorLFO lfo;
+    LFO lfo;
     bool isLFOAdded = false;
 
     Oscillator(); 
@@ -65,7 +65,7 @@ public:
     void setPitchModulation(float pitch);
     
     void addLFO();
-    void addLFO(OscillatorLFO& lfo);
+    void addLFO(LFO& lfo);
     void removeLFO();
     void setLFOFrequency(float freq);
     void setLFOAmplitude(float amplitude);

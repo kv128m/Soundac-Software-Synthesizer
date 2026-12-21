@@ -3,7 +3,7 @@
 
 #include "Envelope.h"
 #include "Note.h"
-#include "OscillatorLFO.h"
+#include "LFO.h"
 
 enum class WaveType;
 
@@ -23,7 +23,7 @@ public:
 
     Envelope envelope;
 
-    OscillatorLFO lfo;
+    LFO lfo;
 
     Voice(Note note);
     Voice(Note note, WaveType type);
