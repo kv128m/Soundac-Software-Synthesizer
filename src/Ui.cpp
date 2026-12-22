@@ -392,7 +392,7 @@ void RenderEffects(Synth* synth) {
             ImGuiWindowFlags_NoCollapse | 
             ImGuiWindowFlags_HorizontalScrollbar | ImGuiWindowFlags_NoTitleBar);
 
-    ImGui::Columns(4, 0);
+    ImGui::Columns(4, "Effect titles");
     ImGui::Text("Delay");
 
     ImGui::SameLine();
@@ -430,7 +430,7 @@ void RenderEffects(Synth* synth) {
     ImGui::Separator();
     VerticalSpacer();
 
-    ImGui::Columns(4, 0);
+    ImGui::Columns(4, "Effect controls");
     DelayControls(synth->delay);
     ImGui::NextColumn();
     FilterControls(synth->filter);
